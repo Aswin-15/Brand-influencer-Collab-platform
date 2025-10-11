@@ -1,0 +1,44 @@
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh; background-color: #f8f9ff;">
+  <div class="card border-0 shadow-sm p-4" style="width: 400px; border-radius: 16px;">
+    <div class="text-center mb-4">
+      <h3 class="fw-bold" style="color: #6C63FF;">Create Account 🎉</h3>
+      <p class="text-muted mb-0">Join as a Brand or Influencer</p>
+    </div>
+
+    <%= form_with model: @user, url: signup_path, local: true do |form| %>
+      <div class="mb-3">
+        <%= form.label :name, "Full Name", class: "form-label fw-semibold" %>
+        <%= form.text_field :name, class: "form-control", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :email, "Email", class: "form-label fw-semibold" %>
+        <%= form.email_field :email, class: "form-control", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :password, "Password", class: "form-label fw-semibold" %>
+        <%= form.password_field :password, class: "form-control", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :password_confirmation, "Confirm Password", class: "form-label fw-semibold" %>
+        <%= form.password_field :password_confirmation, class: "form-control", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :role, "Register as", class: "form-label fw-semibold" %>
+        <%= form.select :role, [["Brand", "brand"], ["Influencer", "influencer"]], {}, class: "form-select" %>
+      </div>
+
+      <div class="d-grid mt-4">
+        <%= form.submit "Sign Up", class: "btn text-white fw-semibold py-2", style: "background: linear-gradient(90deg, #6C63FF 0%, #4A47E0 100%);" %>
+      </div>
+    <% end %>
+
+    <p class="text-center mt-3 text-muted">
+      Already have an account?
+      <%= link_to "Sign in", login_path, class: "fw-semibold text-decoration-none", style: "color: #6C63FF;" %>
+    </p>
+  </div>
+</div>

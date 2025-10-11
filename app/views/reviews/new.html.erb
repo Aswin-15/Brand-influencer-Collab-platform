@@ -1,0 +1,87 @@
+<div class="container py-5" style="background-color: #f8f9ff;">
+  <div class="card shadow-sm border-0 mx-auto p-4" style="max-width: 600px; border-radius: 16px;">
+    <h3 class="fw-bold mb-4 text-center" style="color: #6C63FF;">Write a Review</h3>
+
+    <%= form_with model: @review, local: true do |f| %>
+
+     <div class="mb-3">
+  <label class="form-label fw-semibold">Your Name</label>
+  <input type="text" class="form-control" value="<%= current_user.name %>" disabled>
+    </div>
+
+    <div class="mb-3">
+  <label class="form-label fw-semibold">Your Role</label>
+  <input type="text" class="form-control" value="<%= current_user.role.capitalize %>" disabled>
+    </div>
+
+
+      <!-- Comment -->
+      <div class="mb-3">
+        <%= f.label :comment, class: "form-label fw-semibold" %>
+        <%= f.text_area :comment, rows: 4, class: "form-control", placeholder: "Write your feedback", required: true %>
+      </div>
+
+      <!-- Star Rating -->
+      <div class="mb-4 text-center">
+        <%= f.label :rating, "Your Rating", class: "form-label fw-semibold d-block mb-2" %>
+        <div class="rating d-flex justify-content-center flex-row-reverse">
+          <% (1..5).to_a.reverse.each do |i| %>
+            <%= f.radio_button :rating, i, id: "star#{i}", class: "d-none" %>
+            <label for="star<%= i %>" class="bi bi-star-fill"></label>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex justify-content-between">
+        <%= link_to "Cancel", reviews_path, class: "btn btn-outline-secondary px-4 fw-semibold" %>
+        <%= f.submit "Submit Review", 
+              class: "btn text-white px-4 fw-semibold",
+              style: "background: linear-gradient(90deg, #6C63FF 0%, #4A47E0 100%); border: none; border-radius: 10px;" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Styles -->
+<style>
+  .form-control, .form-select {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #ccc;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: #6C63FF;
+    box-shadow: 0 0 4px rgba(108, 99, 255, 0.3);
+  }
+
+  /* Star Rating - Left to Right behavior */
+  .rating {
+    display: inline-flex;
+    flex-direction: row-reverse; /* reverses DOM order visually */
+  }
+
+  .rating input {
+    display: none;
+  }
+
+  .rating label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out, transform 0.1s ease-in-out;
+  }
+
+  /* Hover highlights current + previous stars */
+  .rating label:hover,
+  .rating label:hover ~ label {
+    color: #FFD700;
+    transform: scale(1.05);
+  }
+
+  /* When checked, keep all previous stars gold */
+  .rating input:checked ~ label {
+    color: #FFD700;
+  }
+</style>

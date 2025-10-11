@@ -1,0 +1,43 @@
+
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh; background-color: #f8f9ff;">
+  <div class="card border-0 shadow-sm p-4" style="width: 400px; border-radius: 16px;">
+    <div class="text-center mb-4">
+      <h3 class="fw-bold" style="color: #6C63FF;">Welcome Back 👋</h3>
+      <p class="text-muted mb-0">Sign in to continue your journey</p>
+    </div>
+    
+    <% if flash[:notice] %>
+  <div class="alert alert-success text-center fw-semibold py-2" 
+       style="background-color: #d1fae5; color: #065f46; border-radius: 8px; margin: 10px auto; width: 50%;">
+    <%= flash[:notice] %>
+  </div>
+<% elsif flash[:alert] %>
+  <div class="alert alert-danger text-center fw-semibold py-2" 
+       style="background-color: #fee2e2; color: #991b1b; border-radius: 8px; margin: 10px auto; width: 50%;">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+    <%= form_with url: login_path, method: :post, local: true do |form| %>
+      <div class="mb-3">
+        <%= form.label :email, "Email", class: "form-label fw-semibold" %>
+        <%= form.email_field :email, class: "form-control", placeholder: "Enter your email", required: true, style: "border-radius: 10px;" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :password, "Password", class: "form-label fw-semibold" %>
+        <%= form.password_field :password, class: "form-control", placeholder: "Enter your password", required: true, style: "border-radius: 10px;" %>
+      </div>
+
+      <div class="d-grid mt-4">
+        <%= form.submit "Sign In", class: "btn text-white fw-semibold py-2", style: "background: linear-gradient(90deg, #6C63FF 0%, #4A47E0 100%); border-radius: 10px; border: none;" %>
+      </div>
+    <% end %>
+
+    <p class="text-center mt-3 text-muted">
+      Don’t have an account?
+      <%= link_to "Create one", signup_path, class: "fw-semibold text-decoration-none", style: "color: #6C63FF;" %>
+    </p>
+  </div>
+</div>

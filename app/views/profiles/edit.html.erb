@@ -1,0 +1,32 @@
+<div class="container py-5">
+  <div class="card shadow-sm p-4 mx-auto" style="max-width: 600px; border-radius: 12px;">
+    <h3 class="fw-bold mb-4 text-center" style="color: #6C63FF;">Edit Profile</h3>
+
+    <%= form_with model: @profile, local: true, html: { multipart: true } do |form| %>
+      <div class="mb-3">
+        <%= form.label :bio, "Bio", class: "form-label fw-semibold" %>
+        <%= form.text_area :bio, class: "form-control", rows: 3, placeholder: "Write something about yourself..." %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :social_media, "Social Media Link", class: "form-label fw-semibold" %>
+        <%= form.text_field :social_media, class: "form-control", placeholder: "https://instagram.com/yourprofile" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :followers, "Followers Count", class: "form-label fw-semibold" %>
+        <%= form.number_field :followers, class: "form-control", min: 0 %>
+      </div>
+
+      <!-- ✅ File upload instead of text URL -->
+      <div class="mb-3">
+        <%= form.label :avatar, "Upload Profile Picture", class: "form-label fw-semibold" %>
+        <%= form.file_field :avatar, class: "form-control", accept: "image/*" %>
+      </div>
+
+      <div class="d-grid mt-4">
+        <%= form.submit "Update Profile", class: "btn text-white fw-semibold py-2", style: "background: linear-gradient(90deg, #6C63FF 0%, #4A47E0 100%); border: none; border-radius: 8px;" %>
+      </div>
+    <% end %>
+  </div>
+</div>

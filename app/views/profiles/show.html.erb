@@ -1,0 +1,102 @@
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 rounded-4 p-5" 
+       style="max-width: 900px; margin: auto; background: linear-gradient(145deg, #ffffff, #f5f7fb);">
+    
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold text-primary mb-0">
+        <i class="bi bi-person-circle me-2"></i> Profile Overview
+      </h2>
+      <span class="badge bg-gradient-primary text-white px-3 py-2 rounded-pill shadow-sm">
+        <%= @profile.user.role.capitalize %>
+      </span>
+    </div>
+
+    <div class="d-flex align-items-center flex-wrap gap-4">
+      <!-- Profile Picture -->
+      <div class="position-relative">
+        <% if @profile.profile_url.present? %>
+      <img src="<%= @profile.profile_url %>" class="rounded-circle shadow-sm mb-3"
+       style="width: 120px; height: 120px; object-fit: cover;">
+        <% else %>
+      <img src="<%= asset_path('default-dp.jpeg') %>" class="rounded-circle shadow-sm mb-3"
+       style="width: 120px; height: 120px; object-fit: cover;">
+      <% end %>
+
+        <% if @profile.user.role == "influencer" %>
+          <span class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow"
+                style="width: 28px; height: 28px;">
+            <i class="bi bi-patch-check-fill"></i>
+          </span>
+        <% end %>
+      </div>
+
+      <!-- User Info -->
+      <div>
+        <h3 class="fw-bold text-dark mb-1"><%= @profile.user.name %></h3>
+        <p class="text-muted mb-2">
+          <i class="bi bi-envelope me-1"></i> <%= @profile.user.email %>
+        </p>
+
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-light text-dark border">
+            <i class="bi bi-people-fill text-primary me-1"></i>
+            <%= @profile.followers || 0 %> Followers
+          </span>
+          <span class="badge bg-light text-dark border">
+            <i class="bi bi-calendar3 text-primary me-1"></i>
+            Joined <%= @profile.user.created_at.strftime("%B %Y") %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- Bio Section -->
+    <div class="mb-4">
+      <h5 class="fw-semibold text-secondary mb-2">
+        <i class="bi bi-person-lines-fill me-2 text-primary"></i> About
+      </h5>
+      <p class="text-dark ms-1"><%= @profile.bio.presence || "No bio available yet." %></p>
+    </div>
+
+    <!-- Social Media Section -->
+    <div class="mb-4">
+      <h5 class="fw-semibold text-secondary mb-2">
+        <i class="bi bi-share-fill me-2 text-primary"></i> Social Media
+      </h5>
+      <% if @profile.social_media.present? %>
+        <a href="<%= @profile.social_media %>" 
+           class="btn btn-outline-primary btn-sm mt-1 px-4 rounded-pill shadow-sm"
+           target="_blank">
+          <i class="bi bi-instagram me-2"></i> Visit Profile
+        </a>
+      <% else %>
+        <p class="text-muted ms-1">No social media linked.</p>
+      <% end %>
+    </div>
+
+    <!-- Buttons -->
+    <div class="text-end mt-4">
+      <%= link_to 'Edit Profile', edit_profile_path(@profile), 
+          class: "btn btn-primary px-4 py-2 rounded-pill shadow-sm me-2",
+          style: "background: linear-gradient(90deg, #6C63FF, #4A47E0);" %>
+      <%= link_to 'Back', root_path, 
+          class: "btn btn-outline-secondary px-4 py-2 rounded-pill" %>
+    </div>
+  </div>
+</div>
+
+<style>
+  .bg-gradient-primary {
+    background: linear-gradient(90deg, #6C63FF, #4A47E0);
+  }
+  .card {
+    transition: all 0.3s ease-in-out;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.15);
+  }
+</style>

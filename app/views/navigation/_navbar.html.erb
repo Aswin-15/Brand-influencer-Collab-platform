@@ -1,0 +1,193 @@
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm" style="background-color: white;">
+  <div class="container-fluid px-4">
+    <!-- Brand -->
+    <%= link_to "CollabHub", root_path, class: "navbar-brand fw-bold", style: "color: #6C63FF; font-size: 1.5rem;" %>
+
+    <!-- Toggle Button for Mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+
+      <!-- Center Navigation -->
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 d-flex align-items-center gap-4">
+        <li class="nav-item">
+          <%= link_to "Home", root_path,
+              class: "nav-link fw-semibold #{'text-primary border-bottom border-3 border-primary' if current_page?(root_path)}",
+              style: "color: #{current_page?(root_path) ? '#6C63FF' : '#000'};" %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to "About", about_path,
+              class: "nav-link fw-semibold #{'text-primary border-bottom border-3 border-primary' if current_page?(about_path)}",
+              style: "color: #{current_page?(about_path) ? '#6C63FF' : '#000'};" %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to "Mission", mission_path,
+              class: "nav-link fw-semibold #{'text-primary border-bottom border-3 border-primary' if current_page?(mission_path)}",
+              style: "color: #{current_page?(mission_path) ? '#6C63FF' : '#000'};" %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to "Find Influencer", "#",
+              class: "nav-link fw-semibold #{'text-primary border-bottom border-3 border-primary' if current_page?("#")}",
+              style: "color: #{current_page?("#") ? '#6C63FF' : '#000'};" %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to "Reviews", reviews_path,
+              class: "nav-link fw-semibold #{'text-primary border-bottom border-3 border-primary' if current_page?(reviews_path)}",
+              style: "color: #{current_page?(reviews_path) ? '#6C63FF' : '#000'};" %>
+        </li>
+      </ul>
+
+      <!-- Right Side: Auth/User Section -->
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <% if current_user %>
+          <!-- Logged-in User Dropdown -->
+          <div class="dropdown">
+            <button class="btn d-flex align-items-center border-0 dropdown-toggle no-caret"
+                    type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="<%= current_user.profile&.profile_url.presence || asset_path('default-dp.jpeg') %>"
+                   class="rounded-circle me-2 shadow-sm"
+                   style="width: 38px; height: 38px; object-fit: cover;">
+              <span class="fw-semibold"><%= current_user.name %></span>
+            </button>
+
+            <!-- 🔹 Navbar Dropdown (Improved UI) -->
+<ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg animate__animated animate__fadeIn" 
+    aria-labelledby="userDropdown" 
+    style="border-radius: 14px; min-width: 240px; background-color: #ffffff;">
+
+  <!-- Profile -->
+  <li>
+      <%= link_to profile_path(current_user.profile), class: "dropdown-item d-flex align-items-center py-2 hover-effect" do %>
+      <div class="icon-circle bg-gradient-primary me-3">
+        <i class="bi bi-person-circle text-white"></i>
+      </div>
+      <span class="fw-semibold text-dark">My Profile</span>
+    <% end %>
+  </li>
+
+  <!-- Wallet -->
+  <li>
+    <%= link_to "#", class: "dropdown-item d-flex align-items-center py-2 hover-effect" do %>
+      <div class="icon-circle bg-gradient-primary me-3">
+        <i class="bi bi-wallet2 text-white"></i>
+      </div>
+      <span class="fw-semibold text-dark">Wallet</span>
+    <% end %>
+  </li>
+
+  <!-- Customer Service -->
+  <li>
+    <%= link_to "#", class: "dropdown-item d-flex align-items-center py-2 hover-effect" do %>
+      <div class="icon-circle bg-gradient-primary me-3">
+        <i class="bi bi-chat-dots text-white"></i>
+      </div>
+      <span class="fw-semibold text-dark">Customer Service</span>
+    <% end %>
+  </li>
+
+  <li><hr class="dropdown-divider my-2"></li>
+
+  <!-- Logout -->
+  <li>
+    <%= link_to logout_path, data: { turbo_method: :delete }, class: "dropdown-item d-flex align-items-center py-2 hover-effect" do %>
+      <div class="icon-circle bg-danger-subtle me-3">
+        <i class="bi bi-box-arrow-right text-danger"></i>
+      </div>
+      <span class="fw-semibold text-danger">Logout</span>
+    <% end %>
+  </li>
+</ul>
+
+          </div>
+        <% else %>
+          <!-- Sign In / Sign Up Buttons -->
+          <%= link_to "Sign In", login_path,
+              class: "btn px-3 fw-semibold sign-in-btn",
+              style: "border: 2px solid #6C63FF; color: #6C63FF; background-color: transparent; transition: all 0.3s ease;" %>
+
+          <%= link_to "Get Started", signup_path,
+              class: "btn text-white px-3 fw-semibold",
+              style: "background: linear-gradient(90deg, #6C63FF 0%, #4A47E0 100%);" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Custom Styles -->
+<style>
+  /* Hover effect for Sign-In */
+  .sign-in-btn:hover {
+    background-color: #6C63FF !important;
+    color: #ffffff !important;
+    border-color: #6C63FF !important;
+  }
+
+  /* Dropdown hover styling */
+  .dropdown-menu .dropdown-item:hover {
+    background-color: #f3f2ff !important;
+    color: #4A47E0 !important;
+    border-radius: 8px;
+  }
+
+  /* ✅ Remove the black dropdown caret */
+  .no-caret::after {
+    display: none !important;
+  }
+
+<!-- 🎨 Custom Styles -->
+
+  /* Smooth dropdown animation */
+  .dropdown-menu {
+    transition: all 0.25s ease-in-out;
+  }
+
+  /* Icon circle background */
+  .icon-circle {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #6C63FF 0%, #4A47E0 100%);
+  }
+
+  /* Hover effect for dropdown items */
+  .dropdown-item.hover-effect {
+    transition: background 0.3s ease, transform 0.2s ease;
+    border-radius: 10px;
+  }
+
+  .dropdown-item.hover-effect:hover {
+    background-color: #f3f2ff;
+    transform: translateX(3px);
+  }
+
+  /* Dropdown shadow */
+  .dropdown-menu.show {
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Optional subtle entry animation (if Animate.css included) */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dropdown-menu {
+    animation: fadeIn 0.25s ease-in-out;
+  }
+
+</style>

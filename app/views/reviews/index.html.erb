@@ -1,0 +1,79 @@
+<div class="container py-5 reviews-page">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color: var(--accent);">All Reviews</h2>
+
+    <% if current_user %>
+      <%= link_to "Post Review", new_review_path, 
+          class: "btn fw-semibold text-white px-4",
+          style: "background: linear-gradient(90deg, #6C63FF 0%, #4A47E0 100%); border-radius: 10px; border: none;" %>
+    <% else %>
+      <%= link_to "Login to Post Review", login_path, 
+          class: "btn btn-outline-primary fw-semibold px-4",
+          style: "border-radius: 10px;" %>
+    <% end %>
+  </div>
+
+  <!-- Reviews Grid -->
+  <div class="row g-4">
+    <% @reviews.each do |review| %>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 h-100 review-card" style="border-radius: 16px;">
+          
+          <!-- User Info -->
+          <div class="d-flex align-items-center mb-3">
+            <img src="<%= review.user&.profile&.profile_url.presence || asset_path('default-dp.jpeg') %>" 
+                 class="rounded-circle me-3 shadow-sm"
+                 alt="Avatar" 
+                 style="width: 60px; height: 60px; object-fit: cover;">
+
+            <div>
+              <h5 class="fw-bold mb-0"><%= review.user&.name || review.name %></h5>
+              <small class="text-muted d-block"><%= review.user&.role&.capitalize || review.role %></small>
+              <small class="text-muted"><%= local_time(review.created_at) %></small>
+            </div>
+          </div>
+
+          <!-- Review Comment -->
+          <p class="mb-3" style="color: var(--body-text);">
+            “<%= review.comment %>”
+          </p>
+
+          <!-- Rating -->
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="rating">
+              <% review.rating.times do %>
+                <i class="bi bi-star-fill text-warning"></i>
+              <% end %>
+              <% (5 - review.rating).times do %>
+                <i class="bi bi-star text-muted"></i>
+              <% end %>
+            </div>
+            <span class="fw-semibold text-dark"><%= review.rating %>/5</span>
+          </div>
+
+        </div>
+      </div>
+    <% end %>
+
+    <% if @reviews.empty? %>
+      <p class="text-center text-muted mt-5">No reviews yet. Be the first to share your experience!</p>
+    <% end %>
+  </div>
+</div>
+
+<style>
+  .review-card {
+    background-color: var(--card-bg);
+    color: var(--body-text);
+    transition: all 0.3s ease;
+  }
+
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.2);
+  }
+
+  .rating i {
+    font-size: 1rem;
+  }
+</style>
