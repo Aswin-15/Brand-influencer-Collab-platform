@@ -1,0 +1,90 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <!-- Wallet Card -->
+      <div class="card shadow-sm border-0" style="border-radius: 20px; background-color: #f8f9ff;">
+        <div class="card-body text-center py-5">
+          
+          <!-- Wallet Header -->
+          <h3 class="fw-bold mb-3" style="color: #6C63FF;">My Wallet</h3>
+          <p class="text-muted mb-4">Manage your funds and recharge easily with GPay</p>
+
+          <!-- Wallet Balance -->
+          <div class="mb-4">
+            <h6 class="text-muted fw-semibold mb-1">Current Balance</h6>
+            <h1 class="fw-bold" style="color: #4A47E0;">₹ 1,250.00</h1>
+          </div>
+
+          <!-- Recharge Button -->
+          <button class="btn text-white fw-semibold px-5 py-2"
+                  style="background: linear-gradient(90deg, #6C63FF 0%, #4A47E0 100%); border-radius: 10px;"
+                  data-bs-toggle="modal" data-bs-target="#rechargeModal">
+            <i class="bi bi-google me-2"></i> Recharge via GPay
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="card shadow-sm border-0 mt-4" style="border-radius: 16px;">
+        <div class="card-body">
+          <h5 class="fw-bold mb-3" style="color: #6C63FF;">Recent Transactions</h5>
+          
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-arrow-down-circle text-success me-2"></i> ₹500 Added via GPay</span>
+              <small class="text-muted">Oct 10, 2025 - 10:30 AM</small>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-arrow-up-circle text-danger me-2"></i> ₹300 Spent on Promotion</span>
+              <small class="text-muted">Oct 08, 2025 - 04:45 PM</small>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-arrow-down-circle text-success me-2"></i> ₹1,000 Added via GPay</span>
+              <small class="text-muted">Oct 07, 2025 - 02:10 PM</small>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recharge Modal -->
+<div class="modal fade" id="rechargeModal" tabindex="-1" aria-labelledby="rechargeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0" style="border-radius: 16px;">
+      <div class="modal-header" style="background-color: #6C63FF; color: white; border-top-left-radius: 16px; border-top-right-radius: 16px;">
+        <h5 class="modal-title fw-semibold" id="rechargeModalLabel">Recharge Wallet</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <p class="text-muted mb-4">Enter the amount you want to add to your wallet</p>
+        <input type="number" class="form-control text-center mb-4" placeholder="Enter Amount (₹)" style="max-width: 200px; margin: 0 auto; border-radius: 10px;">
+
+        <button class="btn text-white px-4 fw-semibold"
+                style="background: linear-gradient(90deg, #6C63FF 0%, #4A47E0 100%); border-radius: 10px;">
+          <i class="bi bi-google me-2"></i> Pay with GPay
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .list-group-item {
+    border: none;
+    background-color: transparent;
+  }
+
+  .list-group-item:not(:last-child) {
+    border-bottom: 1px solid #eaeaea;
+  }
+
+  .modal-backdrop.show {
+    opacity: 0.4;
+  }
+
+  .btn:focus {
+    box-shadow: none !important;
+  }
+</style>

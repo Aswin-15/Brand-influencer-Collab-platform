@@ -4,3 +4,11 @@
 .card:hover {
   transform: scale(1.02);
 }
+.card-body::-webkit-scrollbar {
+  width: 6px;
+}
+.card-body::-webkit-scrollbar-thumb {
+  background-color: rgba(108, 99, 255, 0.3);
+  border-radius: 10px;
+}
+

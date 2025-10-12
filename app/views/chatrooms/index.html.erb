@@ -1,0 +1,17 @@
+<div class="container py-5">
+  <h2 class="fw-bold mb-4" style="color:#6C63FF;">Chat with Users</h2>
+
+  <div class="list-group">
+    <% @users.each do |user| %>
+      <%= form_with url: chatrooms_path, method: :post, local: true, class: "mb-2" do %>
+        <%= hidden_field_tag :receiver_id, user.id %>
+        <button type="submit" class="list-group-item list-group-item-action d-flex align-items-center border-0 shadow-sm rounded-3 px-3 py-2 w-100 text-start">
+          <img src="<%= user.profile&.profile_url.presence || asset_path('default-dp.jpeg') %>" 
+               class="rounded-circle me-3"
+               style="width: 40px; height: 40px; object-fit: cover;">
+          <strong><%= user.name %></strong>
+        </button>
+      <% end %>
+    <% end %>
+  </div>
+</div>

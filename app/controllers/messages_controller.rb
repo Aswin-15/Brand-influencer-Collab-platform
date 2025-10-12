@@ -1,0 +1,21 @@
+class MessagesController < ApplicationController
+  before_action :require_login
+
+  def create
+    @chatroom = Chatroom.find(params[:chatroom_id])
+    @message = @chatroom.messages.new(message_params)
+    @message.user = current_user
+
+    if @message.save
+      redirect_to chatroom_path(@chatroom)
+    else
+      render "chatrooms/show", status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def message_params
+    params.require(:message).permit(:body)
+  end
+end

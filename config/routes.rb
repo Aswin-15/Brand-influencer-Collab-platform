@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "messages/create"
+  get "chatrooms/index"
+  get "chatrooms/show"
+  get "chatrooms/create"
   root "home#index"
 
   get "/signup", to: "registrations#new"
@@ -12,10 +16,14 @@ Rails.application.routes.draw do
   get "/about", to: "about#index"
   get "/mission", to: "about#mission"
 
-  
+  get "/wallet", to: "wallets#show"
+
   resources :profiles, only: [:show, :edit, :update]
 
   resources :reviews, only: [:index, :new, :create]
 
+  resources :chatrooms, only: [:index, :show, :create] do
+    resources :messages, only: [:create]
+  end
 
 end

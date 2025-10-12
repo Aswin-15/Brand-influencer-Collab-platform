@@ -11,6 +11,12 @@ class User < ApplicationRecord
   validates :email, presence: true, uniqueness: true
   validates :role, inclusion: { in: ["brand", "influencer"] }
 
+
+  has_many :sent_chatrooms, class_name: "Chatroom", foreign_key: "sender_id"
+  has_many :received_chatrooms, class_name: "Chatroom", foreign_key: "receiver_id"
+  has_many :messages, dependent: :destroy
+
+
   private
 
   def create_profile_record

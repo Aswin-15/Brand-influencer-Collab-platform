@@ -1,0 +1,26 @@
+<div class="container py-4" style="max-width: 700px;">
+  <h4 class="fw-bold mb-3 text-center" style="color:#6C63FF;">
+    Chat with <%= @chatroom.sender == current_user ? @chatroom.receiver.name : @chatroom.sender.name %>
+  </h4>
+
+  <div class="card shadow-sm border-0" style="border-radius: 16px;">
+    <div class="card-body" style="height: 400px; overflow-y: auto; background-color: #f8f9ff;">
+      <% @messages.each do |msg| %>
+        <div class="<%= msg.user == current_user ? 'text-end' : 'text-start' %> mb-2">
+          <div class="d-inline-block px-3 py-2 rounded-3"
+               style="background-color: <%= msg.user == current_user ? '#6C63FF' : '#EDEBFE' %>; color: <%= msg.user == current_user ? 'white' : 'black' %>;">
+            <%= msg.body %>
+          </div>
+          <div class="small text-muted mt-1"><%= msg.created_at.in_time_zone('Asia/Kolkata').strftime('%I:%M %p') %></div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="card-footer bg-white border-0">
+      <%= form_with(model: [@chatroom, @message], local: true, class: "d-flex") do |f| %>
+        <%= f.text_field :body, placeholder: "Type a message...", class: "form-control me-2", required: true %>
+        <%= f.submit "Send", class: "btn text-white", style: "background: linear-gradient(90deg,#6C63FF,#4A47E0); border-radius: 10px;" %>
+      <% end %>
+    </div>
+  </div>
+</div>
