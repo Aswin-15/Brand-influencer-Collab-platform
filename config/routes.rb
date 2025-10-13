@@ -12,11 +12,13 @@ Rails.application.routes.draw do
   post "/login", to: "sessions#create"
 
   get "/logout", to: "sessions#destroy"
+  delete "/logout", to: "sessions#destroy"
 
   get "/about", to: "about#index"
   get "/mission", to: "about#mission"
 
   get "/wallet", to: "wallets#show"
+  get '/settings', to: 'settings#index'
 
   resources :profiles, only: [:show, :edit, :update]
 

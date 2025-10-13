@@ -1,0 +1,139 @@
+<div class="container py-5" style="max-width: 800px;">
+  <div class="card border-0 shadow-lg rounded-4 p-4" 
+       style="background: linear-gradient(145deg, #ffffff, #f8f9ff);">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <h2 class="fw-bold mb-0" style="color: #6C63FF;">
+        <i class="bi bi-gear-fill me-2"></i> Settings
+      </h2>
+
+      <!-- Search Bar -->
+      <div class="input-group shadow-sm rounded-pill" style="max-width: 260px; background-color: #ffffff;">
+        <span class="input-group-text border-0 bg-transparent ps-3" style="color: #6C63FF;">
+          <i class="bi bi-search"></i>
+        </span>
+        <input type="text" class="form-control border-0 rounded-pill" 
+               placeholder="Search settings..." 
+               style="background: transparent; color: #333; font-size: 0.95rem;">
+      </div>
+    </div>
+
+    <!-- Settings Options -->
+    <div class="list-group list-group-flush">
+
+      <!-- Option -->
+      <a href="#" class="list-group-item border-0 py-3 d-flex align-items-center setting-item">
+        <div class="setting-icon bg-gradient-primary">
+          <i class="bi bi-clock-history"></i>
+        </div>
+        <div class="ms-3">
+          <h6 class="fw-semibold mb-0 text-dark">Your Activity</h6>
+          <small class="text-muted">View your recent collaborations and logins</small>
+        </div>
+      </a>
+
+      <a href="#" class="list-group-item border-0 py-3 d-flex align-items-center setting-item">
+        <div class="setting-icon bg-gradient-primary">
+          <i class="bi bi-heart-fill"></i>
+        </div>
+        <div class="ms-3">
+          <h6 class="fw-semibold mb-0 text-dark">Favorites</h6>
+          <small class="text-muted">Manage your saved influencers and brands</small>
+        </div>
+      </a>
+
+      <a href="#" class="list-group-item border-0 py-3 d-flex align-items-center setting-item">
+        <div class="setting-icon bg-gradient-primary">
+          <i class="bi bi-question-circle-fill"></i>
+        </div>
+        <div class="ms-3">
+          <h6 class="fw-semibold mb-0 text-dark">Help & Support</h6>
+          <small class="text-muted">Get assistance or browse FAQs</small>
+        </div>
+      </a>
+
+      <a href="#" class="list-group-item border-0 py-3 d-flex align-items-center setting-item">
+        <div class="setting-icon bg-gradient-primary">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <div class="ms-3">
+          <h6 class="fw-semibold mb-0 text-dark">Privacy & Security</h6>
+          <small class="text-muted">Manage your data and permissions</small>
+        </div>
+      </a>
+
+      <a href="<%= logout_path %>" data-turbo-method="delete"
+         class="list-group-item border-0 py-3 d-flex align-items-center setting-item text-danger">
+        <div class="setting-icon bg-danger-light">
+          <i class="bi bi-box-arrow-right"></i>
+        </div>
+        <div class="ms-3">
+          <h6 class="fw-semibold mb-0">Logout</h6>
+          <small class="text-muted">Sign out from your account</small>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Styles -->
+<style>
+  .setting-item {
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    margin-bottom: 6px;
+    background-color: transparent;
+  }
+
+  .setting-item:hover {
+    background-color: #f3f2ff;
+    transform: translateX(3px);
+    box-shadow: 0 4px 10px rgba(108, 99, 255, 0.1);
+  }
+
+  .setting-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+    transition: all 0.25s ease;
+  }
+
+  .setting-item:hover .setting-icon {
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(108, 99, 255, 0.4);
+  }
+
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #6C63FF 0%, #4A47E0 100%);
+  }
+
+  .bg-danger-light {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff3b3b 100%);
+    color: #fff;
+  }
+
+  .form-control:focus {
+    box-shadow: none;
+    background-color: #f8f9ff;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(108, 99, 255, 0.15);
+  }
+
+  @media (max-width: 768px) {
+    .setting-icon {
+      width: 42px;
+      height: 42px;
+      font-size: 1.2rem;
+    }
+  }
+</style>

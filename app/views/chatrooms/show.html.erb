@@ -1,26 +1,271 @@
-<div class="container py-4" style="max-width: 700px;">
-  <h4 class="fw-bold mb-3 text-center" style="color:#6C63FF;">
-    Chat with <%= @chatroom.sender == current_user ? @chatroom.receiver.name : @chatroom.sender.name %>
-  </h4>
-
-  <div class="card shadow-sm border-0" style="border-radius: 16px;">
-    <div class="card-body" style="height: 400px; overflow-y: auto; background-color: #f8f9ff;">
-      <% @messages.each do |msg| %>
-        <div class="<%= msg.user == current_user ? 'text-end' : 'text-start' %> mb-2">
-          <div class="d-inline-block px-3 py-2 rounded-3"
-               style="background-color: <%= msg.user == current_user ? '#6C63FF' : '#EDEBFE' %>; color: <%= msg.user == current_user ? 'white' : 'black' %>;">
-            <%= msg.body %>
+<div class="chat-container container py-4" style="max-width: 880px;">
+  <div class="card chat-card shadow-sm border-0 mx-auto">
+    
+    <!-- Chat Header -->
+    <div class="chat-header d-flex align-items-center justify-content-between px-4 py-3 border-bottom bg-white">
+      <div class="d-flex align-items-center">
+      <div class="chat-back-button me-3">
+      <%= link_to chatrooms_path, class: "btn-back" do %>
+        <i class="bi bi-arrow-left"></i>
+      <% end %>
+    </div>
+        <img src="<%= @chatroom.other_user(current_user)&.profile&.profile_url.presence || asset_path('default-dp.jpeg') %>"
+             class="rounded-circle me-3 shadow-sm"
+             style="width: 48px; height: 48px; object-fit: cover; border: 2px solid #6C63FF;">
+        <div>
+          <h6 class="fw-semibold mb-0 text-dark"><%= @chatroom.other_user(current_user).name %></h6>
+          <div class="d-flex align-items-center mt-1">
+            <span class="status-dot bg-success me-2"></span>
+            <small class="text-muted">Active now</small>
           </div>
-          <div class="small text-muted mt-1"><%= msg.created_at.in_time_zone('Asia/Kolkata').strftime('%I:%M %p') %></div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-three-dots-vertical fs-5"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+          <li><a class="dropdown-item" href="#"><i class="bi bi-search me-2"></i>Search messages</a></li>
+          <li><a class="dropdown-item" href="#"><i class="bi bi-paperclip me-2"></i>Attachments</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete chat</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chat Body -->
+    <div class="chat-body p-4" id="chat-body">
+      <% if @messages.present? %>
+        <% prev_user_id = nil %>
+        <% @messages.each do |msg| %>
+          <% grouped = prev_user_id == msg.user_id %>
+          <div class="chat-message <%= msg.user_id == current_user.id ? 'outgoing' : 'incoming' %> mb-1">
+            
+            <%# Show avatar only for first message in a group %>
+            <% unless grouped %>
+              <% if msg.user_id != current_user.id %>
+                <img src="<%= msg.user.profile&.profile_url.presence || asset_path('default-dp.jpeg') %>"
+                     class="chat-avatar rounded-circle me-2 shadow-sm"
+                     style="width: 28px; height: 28px; object-fit: cover;">
+              <% else %>
+                <div style="width: 28px; height: 28px;"></div>
+              <% end %>
+            <% else %>
+              <div style="width: 28px; height: 28px;"></div>
+            <% end %>
+
+            <div class="message-group">
+              <div class="message-bubble">
+                <%= simple_format(msg.body, {}, sanitize: false) %>
+              </div>
+              <div class="message-time"><%= time_ago_in_words(msg.created_at) %> ago</div>
+            </div>
+          </div>
+          <% prev_user_id = msg.user_id %>
+        <% end %>
+      <% else %>
+        <div class="text-center text-muted mt-5">
+          <i class="bi bi-chat-dots fs-2 mb-3 text-gradient"></i>
+          <p>No messages yet. Start a conversation!</p>
         </div>
       <% end %>
     </div>
 
-    <div class="card-footer bg-white border-0">
-      <%= form_with(model: [@chatroom, @message], local: true, class: "d-flex") do |f| %>
-        <%= f.text_field :body, placeholder: "Type a message...", class: "form-control me-2", required: true %>
-        <%= f.submit "Send", class: "btn text-white", style: "background: linear-gradient(90deg,#6C63FF,#4A47E0); border-radius: 10px;" %>
+    <!-- Chat Input -->
+    <div class="chat-footer border-top bg-white px-4 py-3">
+      <%= form_with model: [@chatroom, @message], local: true, class: "d-flex align-items-center gap-2" do |f| %>
+        <div class="flex-grow-1 position-relative">
+          <%= f.text_field :body,
+            class: "form-control message-input shadow-none",
+            placeholder: "Type your message...",
+            required: true %>
+          <button type="button" class="btn btn-link position-absolute top-50 end-0 translate-middle-y me-2 text-muted">
+            <i class="bi bi-emoji-smile"></i>
+          </button>
+        </div>
+        <%= f.submit "Send", class: "btn btn-send fw-semibold text-white px-4" %>
       <% end %>
     </div>
+
   </div>
 </div>
+
+<!-- Styles -->
+<style>
+  body {
+    background-color: #f6f7fb;
+    font-family: "Inter", "Segoe UI", sans-serif;
+  }
+
+  .chat-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Chat Body */
+  .chat-body {
+    height: 520px;
+    overflow-y: auto;
+    background-color: #fafbff;
+  }
+
+  .chat-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .chat-body::-webkit-scrollbar-thumb {
+    background: rgba(108, 99, 255, 0.3);
+    border-radius: 10px;
+  }
+
+  /* Message Container */
+  .chat-message {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .chat-message.incoming {
+    justify-content: flex-start;
+  }
+
+  .chat-message.outgoing {
+    justify-content: flex-end;
+  }
+
+  .message-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 70%;
+  }
+
+  .chat-message.outgoing .message-group {
+    align-items: flex-end;
+  }
+
+  .message-bubble {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    border-radius: 18px;
+    background-color: #eceaff;
+    color: #222;
+    line-height: 1.3;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 28px;
+    transition: all 0.2s ease;
+  }
+
+  .chat-message.outgoing .message-bubble {
+    background: linear-gradient(135deg, #6C63FF 50%, #6C63FF 100%);
+    color: white;
+  }
+
+  /* Smooth stacked bubbles */
+  .chat-message + .chat-message.incoming .message-bubble,
+  .chat-message + .chat-message.outgoing .message-bubble {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-top: 2px;
+  }
+
+  .message-time {
+    font-size: 0.72rem;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  .message-bubble:hover {
+    transform: scale(1.02);
+  }
+
+  /* Input */
+  .message-input {
+    border-radius: 25px;
+    background-color: #f3f2ff;
+    border: 1px solid #ddd;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    color: #333;
+    height: 42px;
+    transition: all 0.2s ease;
+  }
+
+  .message-input:focus {
+    background-color: white;
+    border-color: #6C63FF;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+  }
+
+  .btn-send {
+    background: linear-gradient(135deg, #6C63FF 0%, #4A47E0 100%);
+    border-radius: 25px;
+    border: none;
+    height: 42px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+  }
+
+  .btn-send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4);
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #6C63FF, #4A47E0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Avatar style */
+  .chat-avatar {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .chat-body {
+      height: 420px;
+    }
+    .message-bubble {
+      font-size: 0.9rem;
+      max-width: 85%;
+    }
+  }
+
+  .chat-back-button {
+  position: relative;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f3f2ff;
+  color: #6C63FF;
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(108, 99, 255, 0.1);
+}
+
+.btn-back:hover {
+  background: linear-gradient(135deg, #6C63FF, #4A47E0);
+  color: white;
+  box-shadow: 0 4px 10px rgba(108, 99, 255, 0.25);
+  transform: translateX(-2px);
+}
+
+</style>
